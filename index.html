@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="대표 커피 종류와 부산의 스페셜티 커피 카페를 소개합니다.">
+  <title>부산 커피 가이드 | 커피의 맛과 향</title>
+  <style>
+    :root {
+      --cream: #fbf7f0;
+      --paper: #fffdf9;
+      --ink: #34251d;
+      --muted: #68564b;
+      --line: #e6dcd0;
+      --coffee: #573b2d;
+      --accent: #a65032;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #eae2d7;
+      color: var(--ink);
+      font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+    .page {
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+      background: var(--cream);
+      min-height: 100vh;
+      box-shadow: 0 12px 42px #39271b18;
+    }
+    .hero {
+      padding: 41px 27px 30px;
+      color: #fff9ed;
+      background: radial-gradient(ellipse at 100% 0%, #926343 0%, transparent 58%), linear-gradient(135deg, #35251f, #573b2d);
+    }
+    .hero .eyebrow {
+      display: inline-block;
+      color: #f1d5b7;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      border-bottom: 1px solid #c89a7377;
+      padding-bottom: 6px;
+      margin-bottom: 15px;
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(30px, 7vw, 42px); line-height: 1.25; letter-spacing: -.055em; }
+    .hero p { margin-top: 15px; color: #f5e9db; font-size: 15px; max-width: 470px; line-height: 1.85; }
+    nav {
+      margin-top: 23px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    nav a {
+      text-decoration: none;
+      color: #fff9ed;
+      border: 1px solid #eddbca60;
+      padding: 6px 13px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    nav a:hover, nav a:focus-visible { background: #fff9ed; color: var(--coffee); }
+    main { padding: 27px 22px 30px; }
+    section + section { margin-top: 34px; }
+    .section-heading {
+      border-bottom: 2px solid var(--coffee);
+      padding-bottom: 9px;
+      margin-bottom: 14px;
+    }
+    h2 { font-size: 23px; line-height: 1.4; letter-spacing: -.035em; }
+    .lead { margin-bottom: 14px; color: var(--muted); font-size: 14px; }
+    .coffee-list, .cafe-list { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+    .coffee-item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      align-items: start;
+      gap: 12px;
+      padding: 17px 15px;
+    }
+    .coffee-icon {
+      background: #f1e4d5;
+      color: var(--coffee);
+      width: 48px;
+      height: 48px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      line-height: 1;
+    }
+    h3 { font-size: 17px; line-height: 1.45; letter-spacing: -.025em; margin-bottom: 4px; }
+    .coffee-item p, .cafe-item p { font-size: 14px; line-height: 1.75; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .tag { background: #f4ede3; color: #70462f; border-radius: 5px; padding: 2px 7px; font-size: 11px; line-height: 1.6; }
+    .cafe-item {
+      padding: 16px 16px 16px 18px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 4px solid #a96d4c;
+      border-radius: 8px;
+    }
+    .location {
+      display: inline-block;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .tip {
+      margin-top: 18px;
+      padding: 17px;
+      background: #efe4d7;
+      border-radius: 9px;
+      font-size: 14px;
+      color: #4f382b;
+    }
+    .tip strong { display: block; margin-bottom: 3px; }
+    .refs {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 4px 15px;
+      list-style: none;
+      margin: 0;
+    }
+    .refs li + li { border-top: 1px solid var(--line); }
+    .refs a {
+      display: block;
+      color: #74422d;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 12px 0;
+      text-decoration: none;
+    }
+    .refs a:hover, .refs a:focus-visible { text-decoration: underline; }
+    .source-note { color: var(--muted); font-size: 12px; margin-top: 11px; }
+    footer {
+      padding: 18px 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+    footer a { color: #74422d; font-weight: 700; }
+    @media (max-width: 360px) {
+      .hero { padding: 34px 18px 25px; }
+      main { padding: 22px 14px; }
+      .coffee-item { grid-template-columns: 38px 1fr; padding: 14px 11px; gap: 9px; }
+      .coffee-icon { width: 38px; height: 38px; font-size: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="page" id="top">
+    <header class="hero">
+      <span class="eyebrow">BUSAN COFFEE GUIDE</span>
+      <h1>커피 한 잔,<br>부산의 깊은 향</h1>
+      <p>커피는 추출 방식과 우유·크림의 조합에 따라 맛과 향이 달라집니다. 직접 원두를 로스팅하거나 브루잉에 강점을 가진 부산의 카페들을 만나보세요.</p>
+      <nav aria-label="페이지 목차">
+        <a href="#types">커피 종류</a>
+        <a href="#cafes">부산 커피 맛집</a>
+        <a href="#sources">참고 자료</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="types">
+        <div class="section-heading"><h2>대표 커피 종류</h2></div>
+        <p class="lead">추출 방식과 재료의 조합으로 알아보는 다섯 가지 커피.</p>
+        <ul class="coffee-list">
+          <li class="coffee-item">
+            <div class="coffee-icon" aria-hidden="true">☕</div>
+            <div>
+              <h3>에스프레소 &amp; 아메리카노</h3>
+              <p>고압으로 짧게 추출한 농축액이 에스프레소입니다. 여기에 물을 더하면 깔끔하게 마실 수 있는 아메리카노가 됩니다.</p>
+              <div class="tags"><span class="tag">진한 풍미</span><span class="tag">깔끔한 맛</span></div>
+            </div>
+          </li>
+          <li class="coffee-item">
+            <div class="coffee-icon" aria-hidden="true">🥛</div>
+            <div>
+              <h3>라떼 &amp; 카푸치노</h3>
+              <p>에스프레소에 스팀 밀크를 더한 커피입니다. 라떼는 우유의 부드러움이, 카푸치노는 도톰한 우유 거품이 특징입니다.</p>
+              <div class="tags"><span class="tag">부드러운 맛</span><span class="tag">우유 거품</span></div>
+            </div>
+          </li>
+          <li class="coffee-item">
+            <div class="coffee-icon" aria-hidden="true">🫖</div>
+            <div>
+              <h3>필터·핸드드립 커피</h3>
+              <p>종이나 천 필터로 천천히 추출해 원두 본연의 향과 산미, 깨끗한 맛을 살리는 커피입니다.</p>
+              <div class="tags"><span class="tag">원두의 향</span><span class="tag">산미</span></div>
+            </div>
+          </li>
+          <li class="coffee-item">
+            <div class="coffee-icon" aria-hidden="true">🧊</div>
+            <div>
+              <h3>콜드브루 &amp; 더치커피</h3>
+              <p>찬물이나 저온의 물을 이용해 오랜 시간 추출합니다. 비교적 부드럽고 묵직한 풍미를 즐길 수 있습니다.</p>
+              <div class="tags"><span class="tag">저온 추출</span><span class="tag">묵직한 풍미</span></div>
+            </div>
+          </li>
+          <li class="coffee-item">
+            <div class="coffee-icon" aria-hidden="true">🍦</div>
+            <div>
+              <h3>콘파냐·크림 계열</h3>
+              <p>에스프레소나 콜드브루 위에 크림을 얹어 커피의 진한 맛과 크림의 달콤하고 부드러운 맛을 함께 즐기는 메뉴입니다.</p>
+              <div class="tags"><span class="tag">크림</span><span class="tag">달콤한 풍미</span></div>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section id="cafes">
+        <div class="section-heading"><h2>부산 커피 맛집</h2></div>
+        <p class="lead">직접 로스팅하거나 브루잉에 강점이 있는 카페 5곳.</p>
+        <ul class="cafe-list">
+          <li class="cafe-item">
+            <span class="location">온천장 · 마린시티 · 영도 · 도모헌</span>
+            <h3>모모스커피</h3>
+            <p>부산을 대표하는 스페셜티 로스터리로, 지점별 분위기와 커피 라인업이 다릅니다.</p>
+          </li>
+          <li class="cafe-item">
+            <span class="location">서면 · 부산진구</span>
+            <h3>블랙업커피 서면본점</h3>
+            <p>브루잉 커피와 깔끔한 컵 노트로 알려진 카페입니다.</p>
+          </li>
+          <li class="cafe-item">
+            <span class="location">부산진구</span>
+            <h3>먼스커피바</h3>
+            <p>라이트 로스팅과 커피 추출의 완성도를 내세우는 커피바입니다.</p>
+          </li>
+          <li class="cafe-item">
+            <span class="location">전포동</span>
+            <h3>에프엠 커피</h3>
+            <p>개성 있는 로스팅과 크림 커피, 브루잉 메뉴로 알려진 카페입니다.</p>
+          </li>
+          <li class="cafe-item">
+            <span class="location">전포 · 광안리 일대</span>
+            <h3>히떼 로스터리</h3>
+            <p>원두의 개성과 향을 살린 로스터리 커피를 즐기기 좋은 곳입니다.</p>
+          </li>
+        </ul>
+        <aside class="tip">
+          <strong>나에게 맞는 커피는?</strong>
+          원두의 향을 즐기고 싶다면 핸드드립, 부드러운 맛을 원한다면 라떼, 진한 풍미를 좋아한다면 에스프레소나 콜드브루를 선택해 보세요.
+        </aside>
+      </section>
+      <section id="sources">
+        <div class="section-heading"><h2>참고 자료 · 더 알아보기</h2></div>
+        <ul class="refs">
+          <li><a href="https://www.diningcode.com/rank/%EB%B6%80%EC%82%B0-%EC%BB%A4%ED%94%BC" target="_blank" rel="noopener noreferrer">부산 커피 맛집 Top100 – 다이닝코드 ↗</a></li>
+          <li><a href="https://m.blog.naver.com/dbdkdus24/224160208523" target="_blank" rel="noopener noreferrer">부산 주민 최애 커피 맛집 BEST 5 ↗</a></li>
+          <li><a href="https://metizen.co.kr/%EC%BB%A4%ED%94%BC%EC%97%90-%EC%A7%91%EC%A4%91%ED%95%9C-%EB%B6%80%EC%82%B0%EC%B9%B4%ED%8E%98-8%EA%B3%B3/" target="_blank" rel="noopener noreferrer">커피에 집중한 부산 카페 8곳 ↗</a></li>
+          <li><a href="https://blog.naver.com/the_edit_magazine/223718054727" target="_blank" rel="noopener noreferrer">디에디트 매거진 카페 소개 ↗</a></li>
+          <li><a href="https://2ndlife-enjoy.tistory.com/entry/%EC%BB%A4%ED%94%BC-%ED%95%9C-%EC%9E%94%EC%97%90-%EB%B6%80%EC%82%B0%EC%9D%B4-%EB%8B%B4%EA%B2%BC%EB%8B%A4-%EB%8C%80%ED%91%9C-%EC%BB%A4%ED%94%BC%EB%A7%9B%EC%A7%91-5%EA%B3%B3" target="_blank" rel="noopener noreferrer">부산의 대표 커피 맛집 5곳 ↗</a></li>
+          <li><a href="https://brunch.co.kr/@travie/1181" target="_blank" rel="noopener noreferrer">트래비 카페 소개 ↗</a></li>
+        </ul>
+        <p class="source-note">제공된 소개 자료를 바탕으로 정리했습니다. 방문 전 매장의 최신 위치, 운영시간 및 메뉴를 확인하세요.</p>
+      </section>
+    </main>
+    <footer>부산 커피 가이드 · <a href="#top">맨 위로 이동 ↑</a></footer>
+  </div>
+</body>
+</html>
